@@ -1,0 +1,41 @@
+# Club Recreativo San Jorge
+
+Sitio web estático del Club Recreativo San Jorge de Villa Elisa, Entre Ríos.
+
+## Tecnologías
+
+- HTML
+- CSS
+- JavaScript nativo
+
+No requiere instalar dependencias ni ejecutar un proceso de compilación.
+
+## Estructura
+
+- `index.html`: página principal del club.
+- `club.html`: apartados institucionales de Comisión Directiva, Fundación e Historia.
+- `politicas.html`: políticas del sitio.
+- `styles.css`: estilos compartidos y secciones del sitio.
+- `inicio2.css`: estilos de la portada y navegación principal.
+- `script.js`: carrusel de colaboradores y año del footer.
+- `inicio2.js`: menú responsive y desplegable de Club.
+- `assets/`: escudo, imagen principal y piezas de colaboradores.
+
+## Vista local
+
+Desde PowerShell, ubicarse en la carpeta del proyecto y ejecutar:
+
+```powershell
+py -m http.server 8000
+```
+
+Luego abrir `http://localhost:8000` en el navegador. También se puede abrir `index.html` directamente, aunque un servidor local se comporta más parecido al sitio publicado.
+
+## Publicar con GitHub Pages
+
+1. Subir los archivos a la raíz del repositorio, conservando la carpeta `assets/`.
+2. En GitHub, abrir **Settings → Pages**.
+3. En **Build and deployment**, elegir **Deploy from a branch**.
+4. Seleccionar la rama principal y la carpeta `/(root)`, y guardar.
+
+GitHub Pages publicará `index.html` como página de inicio. Los enlaces y recursos del sitio usan rutas relativas para funcionar también bajo la URL del repositorio.
