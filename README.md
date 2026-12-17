@@ -13,8 +13,9 @@ No requiere instalar dependencias ni ejecutar un proceso de compilación.
 ## Estructura
 
 - `index.html`: página principal del club.
-- `club.html`: apartados institucionales de Comisión Directiva, Fundación e Historia.
-- `futbol.html`: apartados de Fútbol Profesional, Femenino, Juvenil, Infantil, Escuelita y Veteranos.
+- `comision-directiva.html`: autoridades y cargos de la Comisión Directiva.
+- `historia.html`: historia del Club Recreativo San Jorge.
+- `futbol-profesional.html`, `futbol-femenino.html`, `futbol-veteranos.html`, `futbol-juvenil.html`, `futbol-infantil.html` y `futbol-escuelita.html`: páginas independientes para cada categoría de fútbol.
 - `deportes.html`: apartados de Hockey, Natación y Patín Artístico.
 - `noticias.html`: sección de noticias del club.
 - `estadio.html`: información del Estadio Justo José Lescano.

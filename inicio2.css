@@ -143,7 +143,7 @@ button {
 }
 
 .home2-dropdown:hover .home2-dropdown__trigger,
-.home2-dropdown:focus-within .home2-dropdown__trigger,
+.home2-dropdown__trigger:focus-visible,
 .home2-dropdown[open] .home2-dropdown__trigger {
   color: var(--home2-yellow);
 }

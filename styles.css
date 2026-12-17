@@ -958,12 +958,17 @@ img {
 
 .club-page {
   min-height: 100vh;
-  padding-top: 100px;
-  background: #f5f7fb;
+  background: var(--blue-deep);
+}
+
+.club-page.committee-page {
+  background:
+    linear-gradient(rgba(7, 22, 55, 0.28), rgba(7, 22, 55, 0.42)),
+    url("assets/comision-directiva-fondo.jpg") center / cover no-repeat;
 }
 
 .club-page__intro {
-  padding-block: 72px 64px;
+  padding-block: 132px 64px;
   color: #fff;
   background:
     radial-gradient(ellipse at 85% 20%, rgba(255, 210, 26, 0.14), transparent 34%),
@@ -989,6 +994,273 @@ img {
   color: rgba(255, 255, 255, 0.8);
   font-size: 16px;
   line-height: 1.75;
+}
+
+.club-page__intro .coming-soon {
+  margin-top: 22px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.professional-site {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.professional-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  background: #fff;
+}
+
+.professional-hero {
+  position: relative;
+  display: flex;
+  min-height: clamp(320px, 31.7vw, 620px);
+  align-items: center;
+  overflow: hidden;
+  background: #0b1b43;
+}
+
+.professional-hero__image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: center 64%;
+}
+
+.professional-hero::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 15, 44, 0.52), rgba(5, 15, 44, 0.08) 78%),
+    linear-gradient(0deg, rgba(5, 15, 44, 0.22), transparent 58%);
+  content: "";
+}
+
+.professional-hero__content {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(100px, 12vw, 160px);
+  color: #fff;
+  text-align: center;
+}
+
+.professional-hero__title {
+  max-width: 1050px;
+  margin: 0 auto;
+  color: #fff;
+  font-size: clamp(42px, 7vw, 96px);
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  line-height: 0.98;
+  text-transform: uppercase;
+  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.28);
+}
+
+.professional-hero__title span {
+  color: var(--yellow);
+}
+
+.professional-hero__tagline {
+  margin: 15px 0 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(10px, 1.2vw, 13px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.professional-roster {
+  display: flex;
+  flex: 1;
+  min-height: 260px;
+  align-items: center;
+  justify-content: center;
+  padding-block: 54px 84px;
+  background: #fff;
+}
+
+.professional-roster__inner {
+  width: min(100%, 760px);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.professional-roster__inner .eyebrow {
+  margin-bottom: 11px;
+  justify-content: center;
+}
+
+.professional-roster__inner h2 {
+  margin: 0;
+  color: var(--blue);
+  font-size: clamp(30px, 4vw, 38px);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+
+.professional-roster__caption {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.professional-roster__note {
+  margin: 12px auto 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.professional-roster__groups {
+  display: grid;
+  gap: 25px;
+  margin-top: 32px;
+  text-align: left;
+}
+
+.professional-roster__group h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 11px;
+  color: #8c7725;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.professional-roster__group h3::before,
+.professional-roster__group h3::after {
+  height: 1px;
+  flex: 1;
+  background: rgba(16, 47, 130, 0.13);
+  content: "";
+}
+
+.professional-player-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.player-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(16, 47, 130, 0.15);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 7px 16px rgba(11, 27, 67, 0.12);
+}
+
+.player-card__header {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 6px 8px;
+  color: #fff;
+  background: var(--blue);
+}
+
+.player-card__header h4 {
+  overflow: hidden;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(7px, 1vw, 10px);
+  font-weight: 850;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.player-card__header > span {
+  flex: 0 0 auto;
+  color: var(--yellow);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.player-card__portrait {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.04;
+  background: linear-gradient(180deg, #f8f7f2, #e8e8e5);
+}
+
+.player-card__watermark {
+  position: absolute;
+  inset: 10% 12%;
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+  opacity: 0.09;
+}
+
+.player-card__head {
+  position: absolute;
+  z-index: 2;
+  top: 17%;
+  left: 50%;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #69727b;
+  transform: translateX(-50%);
+}
+
+.player-card__neck {
+  position: absolute;
+  z-index: 2;
+  top: 37%;
+  left: 42%;
+  width: 16%;
+  height: 14%;
+  background: #69727b;
+}
+
+.player-card__shirt {
+  position: absolute;
+  z-index: 3;
+  bottom: -3%;
+  left: 13%;
+  width: 74%;
+  height: 60%;
+  background: linear-gradient(90deg, var(--blue) 0 15%, var(--yellow) 15% 85%, var(--blue) 85%);
+  clip-path: polygon(18% 0, 82% 0, 100% 20%, 84% 38%, 74% 29%, 74% 100%, 26% 100%, 26% 29%, 16% 38%, 0 20%);
+}
+
+.player-card__crest {
+  position: absolute;
+  z-index: 4;
+  right: 5px;
+  bottom: 5px;
+  width: 25px;
+  height: 25px;
+  padding: 3px;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
+  box-shadow: 0 2px 6px rgba(11, 27, 67, 0.2);
 }
 
 .club-page__links {
@@ -1023,6 +1295,152 @@ img {
 
 .club-topic:nth-of-type(even) {
   background: #f5f7fb;
+}
+
+.club-topic.committee-section {
+  padding-top: 132px;
+  overflow: hidden;
+  border-bottom: 0;
+  color: #fff;
+  background: transparent;
+}
+
+.committee-section__inner {
+  width: min(100%, 980px);
+  margin-inline: auto;
+}
+
+.committee-section__heading {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.committee-section__heading .eyebrow {
+  color: var(--yellow);
+}
+
+.committee-section .committee-section__heading h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 850;
+  letter-spacing: -0.06em;
+  line-height: 1.08;
+}
+
+.committee-section .committee-section__heading > p:last-child {
+  max-width: none;
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.committee-section__president,
+.committee-section__officer,
+.committee-section__group {
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 12px;
+  background: rgba(12, 31, 72, 0.42);
+  backdrop-filter: blur(3px);
+}
+
+.committee-section__president {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  border-color: rgba(255, 219, 29, 0.55);
+}
+
+.committee-section__crest {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 219, 29, 0.5);
+  border-radius: 10px;
+  color: var(--yellow);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.committee-section p.committee-section__role:not(.eyebrow) {
+  margin: 0 0 7px;
+  color: var(--yellow);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.committee-section .committee-section__president h2,
+.committee-section .committee-section__officer h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.committee-section__officers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.committee-section__officer {
+  min-width: 0;
+  padding: 18px;
+}
+
+.committee-section .committee-section__officer h2 {
+  font-size: 16px;
+}
+
+.committee-section__groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.committee-section__group {
+  padding: 18px;
+}
+
+.committee-section .committee-section__group h2 {
+  margin: 0 0 14px;
+  color: var(--yellow);
+  font-size: 14px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.committee-section__group ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.committee-section__group li {
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 12px;
+}
+
+.committee-section__group li::before {
+  margin-right: 7px;
+  color: var(--yellow);
+  content: "•";
+}
+
+.committee-section p.committee-section__note:not(.eyebrow) {
+  margin: 16px 0 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+  text-align: center;
 }
 
 .club-topic__inner {
@@ -1092,6 +1510,209 @@ img {
   color: var(--blue-deep);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.club-page.history-page {
+  background: #f4f1e8;
+}
+
+.club-page__intro.history-hero {
+  display: flex;
+  min-height: 390px;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(5, 15, 44, 0.68), rgba(5, 15, 44, 0.2)),
+    linear-gradient(0deg, rgba(5, 15, 44, 0.62), rgba(5, 15, 44, 0.08)),
+    url("assets/historia-portada.jpg") center 48% / cover no-repeat;
+}
+
+.club-page__intro.history-hero h1 {
+  font-size: clamp(58px, 10vw, 108px);
+  font-style: italic;
+  letter-spacing: -0.075em;
+  line-height: 0.95;
+  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.24);
+  text-transform: uppercase;
+}
+
+.club-page__intro.history-hero > .container > p.history-hero__tagline {
+  max-width: none;
+  margin: 9px 0 0;
+  color: var(--yellow);
+  font-size: clamp(18px, 3vw, 30px);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.club-page__intro.history-hero > .container > p:last-child {
+  margin-top: 13px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.history-timeline {
+  padding-block: 70px 88px;
+  background: #f4f1e8;
+}
+
+.history-timeline__inner {
+  width: min(100%, 1040px);
+  margin-inline: auto;
+}
+
+.history-timeline__heading {
+  max-width: 720px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.history-timeline__heading .eyebrow {
+  margin-bottom: 12px;
+}
+
+.history-timeline__heading h2 {
+  margin: 0;
+  color: var(--blue);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 850;
+  letter-spacing: -0.06em;
+  line-height: 1.08;
+}
+
+.history-timeline__heading > p:last-child {
+  margin: 14px auto 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.history-timeline__list {
+  position: relative;
+  display: grid;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-timeline__list::before {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 150px;
+  width: 2px;
+  background: rgba(16, 47, 130, 0.38);
+  content: "";
+}
+
+.history-timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  align-items: start;
+  gap: 48px;
+}
+
+.history-timeline__item::before {
+  position: absolute;
+  top: 17px;
+  left: 150px;
+  width: 12px;
+  height: 12px;
+  border: 3px solid #f4f1e8;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 1px var(--blue);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.history-timeline__year {
+  margin: 0;
+  padding-top: 11px;
+  color: var(--blue);
+  font-size: clamp(16px, 2.2vw, 23px);
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.history-timeline__card {
+  display: grid;
+  min-width: 0;
+  min-height: 210px;
+  grid-template-columns: minmax(0, 230px) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--blue-deep);
+  box-shadow: 0 12px 28px rgba(9, 29, 74, 0.16);
+}
+
+.history-timeline__media,
+.history-timeline__placeholder {
+  min-height: 210px;
+  margin: 0;
+  overflow: hidden;
+}
+
+.history-timeline__media {
+  background: #d7d4ca;
+}
+
+.history-timeline__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 210px;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.history-timeline__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  background: linear-gradient(145deg, #17377e, #0a205e);
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.history-timeline__placeholder img {
+  width: 42px;
+  height: 54px;
+  object-fit: contain;
+  opacity: 0.65;
+}
+
+.history-timeline__content {
+  align-self: center;
+  padding: 22px 24px;
+  color: #fff;
+}
+
+.history-timeline__content .eyebrow {
+  margin: 0 0 8px;
+  color: var(--yellow);
+}
+
+.history-timeline__content h3 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.history-timeline__content > p:not(.eyebrow) {
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  line-height: 1.65;
 }
 
 .club-page__footer {
@@ -1922,7 +2543,7 @@ img {
   }
 
   .club-page__intro {
-    padding-block: 55px 46px;
+    padding-block: 108px 46px;
   }
 
   .club-page__intro > .container > p:not(.eyebrow) {
@@ -1931,6 +2552,126 @@ img {
 
   .club-topic {
     padding-block: 58px;
+  }
+
+  .club-page__intro.history-hero {
+    min-height: 370px;
+  }
+
+  .professional-hero {
+    min-height: 330px;
+  }
+
+  .professional-hero__image {
+    object-position: center center;
+  }
+
+  .professional-hero__content {
+    padding-block: 116px;
+  }
+
+  .professional-hero__title {
+    font-size: clamp(38px, 10vw, 54px);
+  }
+
+  .professional-hero__tagline {
+    max-width: 300px;
+    font-size: 10px;
+  }
+
+  .professional-roster {
+    padding-block: 46px 64px;
+  }
+
+  .professional-roster__groups {
+    gap: 21px;
+    margin-top: 27px;
+  }
+
+  .professional-player-grid {
+    gap: 8px;
+  }
+
+  .player-card__header {
+    min-height: 31px;
+    padding-inline: 6px;
+  }
+
+  .player-card__header h4 {
+    font-size: clamp(7px, 2.2vw, 9px);
+  }
+
+  .player-card__header > span {
+    font-size: 9px;
+  }
+
+  .player-card__crest {
+    width: 21px;
+    height: 21px;
+  }
+
+  .history-timeline {
+    padding-block: 50px 64px;
+  }
+
+  .history-timeline__inner {
+    width: calc(100% - 40px);
+  }
+
+  .history-timeline__heading {
+    margin-bottom: 28px;
+    text-align: left;
+  }
+
+  .history-timeline__list {
+    gap: 20px;
+  }
+
+  .history-timeline__list::before,
+  .history-timeline__item::before {
+    left: 7px;
+  }
+
+  .history-timeline__item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    padding-left: 24px;
+  }
+
+  .history-timeline__year {
+    padding-top: 0;
+    text-align: left;
+  }
+
+  .history-timeline__card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .history-timeline__media,
+  .history-timeline__placeholder {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .history-timeline__media img {
+    min-height: 0;
+  }
+
+  .history-timeline__content {
+    padding: 18px;
+  }
+
+  .club-topic.committee-section {
+    padding-top: 108px;
+  }
+
+  .committee-section__officers,
+  .committee-section__groups {
+    grid-template-columns: 1fr;
+  }
+
+  .committee-section__group ul {
+    grid-template-columns: 1fr;
   }
 
   .club-page__footer .container {

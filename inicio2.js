@@ -18,14 +18,14 @@ dropdowns.forEach((dropdown) => {
     });
 
     dropdown.addEventListener("mouseleave", () => {
-      if (!dropdown.contains(document.activeElement)) {
-        dropdown.open = false;
-      }
+      dropdown.open = false;
     });
 
     dropdownTrigger.addEventListener("click", (event) => {
-      event.preventDefault();
-      dropdown.open = true;
+      if (event.detail > 0) {
+        event.preventDefault();
+        dropdown.open = false;
+      }
     });
   }
 
