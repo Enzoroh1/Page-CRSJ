@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Noticias, resultados y novedades del Club Recreativo San Jorge."
+    />
+    <meta name="theme-color" content="#102f82" />
+    <title>Noticias | Club Recreativo San Jorge</title>
+    <link rel="icon" type="image/png" href="assets/crsj-escudo.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="inicio2.css" />
+    <script src="inicio2.js" defer></script>
+  </head>
+  <body>
+    <header class="home2-header">
+      <button
+        class="home2-menu-toggle"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="home2-navigation"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a class="home2-mobile-crest" href="index.html#inicio" aria-label="Volver al inicio del club">
+        <img src="assets/crsj-escudo.png" alt="" />
+      </a>
+
+      <nav class="home2-navigation" id="home2-navigation" aria-label="Navegación principal">
+        <details class="home2-dropdown">
+          <summary class="home2-navigation__link home2-dropdown__trigger">Club</summary>
+          <span class="home2-dropdown__bridge" aria-hidden="true"></span>
+          <div class="home2-dropdown__menu">
+            <a href="club.html#comision-directiva">Comisión Directiva</a>
+            <a href="club.html#fundacion">Fundación</a>
+            <a href="club.html#historia">Historia</a>
+          </div>
+        </details>
+        <span class="home2-navigation__separator" aria-hidden="true"></span>
+        <details class="home2-dropdown">
+          <summary class="home2-navigation__link home2-dropdown__trigger">Fútbol</summary>
+          <span class="home2-dropdown__bridge" aria-hidden="true"></span>
+          <div class="home2-dropdown__menu">
+            <a href="futbol.html#futbol-profesional">Fútbol Profesional</a>
+            <a href="futbol.html#futbol-femenino">Fútbol Femenino</a>
+            <a href="futbol.html#futbol-veteranos">Veteranos</a>
+            <a href="futbol.html#futbol-juvenil">Fútbol Juvenil</a>
+            <a href="futbol.html#futbol-infantil">Fútbol Infantil</a>
+            <a href="futbol.html#escuelita">Escuelita</a>
+          </div>
+        </details>
+        <span class="home2-navigation__separator" aria-hidden="true"></span>
+        <details class="home2-dropdown">
+          <summary class="home2-navigation__link home2-dropdown__trigger">Deportes</summary>
+          <span class="home2-dropdown__bridge" aria-hidden="true"></span>
+          <div class="home2-dropdown__menu">
+            <a href="deportes.html#hockey">Hockey</a>
+            <a href="deportes.html#natacion">Natación</a>
+            <a href="deportes.html#patin-artistico">Patín Artístico</a>
+          </div>
+        </details>
+        <span class="home2-navigation__separator" aria-hidden="true"></span>
+        <a class="home2-navigation__link" href="#noticias">Noticias</a>
+        <span class="home2-navigation__separator" aria-hidden="true"></span>
+        <a class="home2-navigation__crest" href="index.html#inicio" aria-label="Volver al inicio del club">
+          <img src="assets/crsj-escudo.png" alt="" />
+        </a>
+        <a class="home2-navigation__link" href="estadio.html#estadio">Estadio</a>
+        <a class="home2-navigation__members" href="index.html#socios">
+          Socios <span>(próximamente)</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="club-page">
+      <section class="club-page__intro" aria-labelledby="news-page-title">
+        <div class="container">
+          <p class="eyebrow">Club Recreativo San Jorge</p>
+          <h1 id="news-page-title">Noticias</h1>
+          <p>
+            Un espacio para compartir novedades, resultados y actividades de la vida del club.
+          </p>
+        </div>
+      </section>
+
+      <section class="club-topic" id="noticias" aria-labelledby="news-title">
+        <div class="container club-topic__inner">
+          <p class="eyebrow eyebrow--blue">Actualidad auriazul</p>
+          <h2 id="news-title">Estamos preparando esta sección</h2>
+          <p>
+            Próximamente vas a encontrar acá las noticias y novedades del Club Recreativo San Jorge.
+          </p>
+          <span class="coming-soon"><span></span> Noticias próximamente</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="club-page__footer">
+      <div class="container">
+        <p>Club Recreativo San Jorge · Villa Elisa</p>
+        <a href="index.html#inicio">Volver al inicio</a>
+      </div>
+    </footer>
+  </body>
+</html>

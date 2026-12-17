@@ -1,41 +1,41 @@
 const menuToggle = document.querySelector(".home2-menu-toggle");
 const navigation = document.querySelector(".home2-navigation");
-const clubDropdown = document.querySelector(".home2-dropdown");
+const dropdowns = document.querySelectorAll(".home2-dropdown");
 
-if (clubDropdown) {
-  const dropdownTrigger = clubDropdown.querySelector("summary");
+dropdowns.forEach((dropdown) => {
+  const dropdownTrigger = dropdown.querySelector("summary");
   const supportsHover = window.matchMedia("(hover: hover) and (min-width: 721px)");
 
-  clubDropdown.addEventListener("focusout", (event) => {
-    if (!clubDropdown.contains(event.relatedTarget)) {
-      clubDropdown.open = false;
+  dropdown.addEventListener("focusout", (event) => {
+    if (!dropdown.contains(event.relatedTarget)) {
+      dropdown.open = false;
     }
   });
 
   if (supportsHover.matches) {
-    clubDropdown.addEventListener("mouseenter", () => {
-      clubDropdown.open = true;
+    dropdown.addEventListener("mouseenter", () => {
+      dropdown.open = true;
     });
 
-    clubDropdown.addEventListener("mouseleave", () => {
-      if (!clubDropdown.contains(document.activeElement)) {
-        clubDropdown.open = false;
+    dropdown.addEventListener("mouseleave", () => {
+      if (!dropdown.contains(document.activeElement)) {
+        dropdown.open = false;
       }
     });
 
     dropdownTrigger.addEventListener("click", (event) => {
       event.preventDefault();
-      clubDropdown.open = true;
+      dropdown.open = true;
     });
   }
 
-  clubDropdown.addEventListener("keydown", (event) => {
+  dropdown.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
-      clubDropdown.open = false;
+      dropdown.open = false;
       dropdownTrigger.focus();
     }
   });
-}
+});
 
 if (menuToggle && navigation) {
   const setMenuOpen = (isOpen) => {

@@ -14,11 +14,15 @@ No requiere instalar dependencias ni ejecutar un proceso de compilación.
 
 - `index.html`: página principal del club.
 - `club.html`: apartados institucionales de Comisión Directiva, Fundación e Historia.
+- `futbol.html`: apartados de Fútbol Profesional, Femenino, Juvenil, Infantil, Escuelita y Veteranos.
+- `deportes.html`: apartados de Hockey, Natación y Patín Artístico.
+- `noticias.html`: sección de noticias del club.
+- `estadio.html`: información del Estadio Justo José Lescano.
 - `politicas.html`: políticas del sitio.
 - `styles.css`: estilos compartidos y secciones del sitio.
 - `inicio2.css`: estilos de la portada y navegación principal.
 - `script.js`: carrusel de colaboradores y año del footer.
-- `inicio2.js`: menú responsive y desplegable de Club.
+- `inicio2.js`: menú responsive y desplegables de navegación.
 - `assets/`: escudo, imagen principal y piezas de colaboradores.
 
 ## Vista local
