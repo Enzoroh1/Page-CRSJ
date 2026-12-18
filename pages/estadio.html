@@ -13,8 +13,9 @@
     <link rel="stylesheet" href="../css/styles.css" />
     <link rel="stylesheet" href="../css/inicio2.css" />
     <script src="../js/inicio2.js" defer></script>
+    <script src="../js/estadio.js" defer></script>
   </head>
-  <body>
+  <body class="football-site">
     <header class="home2-header">
       <button
         class="home2-menu-toggle"
@@ -75,43 +76,173 @@
       </nav>
     </header>
 
-    <main class="club-page">
-      <section class="club-page__intro" aria-labelledby="stadium-page-title">
-        <div class="container">
-          <p class="eyebrow">Club Recreativo San Jorge</p>
-          <h1 id="stadium-page-title">Nuestro estadio</h1>
-          <p>
-            Conocé el Estadio Justo José Lescano, el predio deportivo donde el sentimiento auriazul
-            se vive en cada encuentro.
+    <main class="football-page">
+      <section class="football-hero football-hero--stadium" aria-labelledby="stadium-page-title">
+        <video
+          class="football-hero__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="../assets/estadio-portada.jpg"
+          aria-hidden="true"
+        >
+          <source src="../assets/estadio-portada.mp4" type="video/mp4" />
+        </video>
+        <div class="container football-hero__content">
+          <h1 class="football-hero__title" id="stadium-page-title">
+            Estadio <span>Justo José<br />Lescano</span>
+          </h1>
+          <p class="football-hero__tagline">
+            Nuestra casa · Club Recreativo San Jorge · Villa Elisa, Entre Ríos
           </p>
         </div>
       </section>
 
-      <section class="club-topic" id="estadio" aria-labelledby="stadium-title">
-        <div class="container club-topic__inner">
-          <p class="eyebrow eyebrow--blue">Nuestra casa</p>
-          <h2 id="stadium-title">Estadio Justo José Lescano</h2>
-          <p>Predio deportivo · Cancha principal</p>
-          <address class="stadium-page__address">
-            Alejandro Irungaray 1512<br />
-            Villa Elisa, Entre Ríos
-          </address>
-          <a
-            class="stadium-page__map-link"
-            href="https://www.google.com/maps/search/?api=1&amp;query=Alejandro+Irungaray+1512%2C+Villa+Elisa%2C+Entre+R%C3%ADos"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Ver ubicación en Google Maps
-            <span aria-hidden="true">↗</span>
-          </a>
-          <figure class="stadium-page__image">
-            <img
-              src="../assets/estadio-crsj.jpg"
-              alt="Vista del predio y el ambiente del Club Recreativo San Jorge"
-              loading="lazy"
-            />
-          </figure>
+      <section class="stadium-content" id="estadio" aria-label="Información del estadio">
+        <div class="container">
+          <div class="stadium-intro">
+            <p class="eyebrow eyebrow--blue">Nuestra casa</p>
+            <h2>Un lugar de encuentro auriazul</h2>
+            <p>
+              El Estadio Justo José Lescano es el predio deportivo del Club Recreativo San Jorge en
+              Villa Elisa. En su cancha principal se encuentran jugadores, familias y simpatizantes
+              para compartir la pasión por nuestros colores.
+            </p>
+            <p>
+              Conocé el campo de juego y algunos espacios del club a través de las imágenes, y
+              encontrá cómo llegar al estadio.
+            </p>
+          </div>
+
+          <div class="stadium-feature-grid">
+            <article class="stadium-feature">
+              <span class="stadium-feature__number" aria-hidden="true">01</span>
+              <h3>Ubicación y accesos</h3>
+              <p>Encontrá el predio del club en Villa Elisa y prepará tu visita.</p>
+              <a href="#ubicacion">Ver ubicación</a>
+            </article>
+            <article class="stadium-feature">
+              <span class="stadium-feature__number" aria-hidden="true">02</span>
+              <h3>Cancha principal</h3>
+              <p>Un espacio para el fútbol, los encuentros y la vida deportiva auriazul.</p>
+              <a href="#galeria">Ver fotografías</a>
+            </article>
+            <article class="stadium-feature">
+              <span class="stadium-feature__number" aria-hidden="true">03</span>
+              <h3>El club por dentro</h3>
+              <p>Descubrí imágenes de la cancha y de espacios del plantel.</p>
+              <a href="#galeria">Explorar galería</a>
+            </article>
+          </div>
+
+          <section class="stadium-gallery" id="galeria" aria-labelledby="stadium-gallery-title">
+            <div class="stadium-gallery__heading">
+              <p class="eyebrow eyebrow--blue">Un recorrido en imágenes</p>
+              <h2 id="stadium-gallery-title">El estadio</h2>
+            </div>
+            <figure class="stadium-gallery__figure" data-stadium-gallery>
+              <img
+                class="stadium-gallery__image"
+                src="../assets/estadio-cancha.jpg"
+                alt="Vista de la cancha principal del Club Recreativo San Jorge"
+                data-stadium-gallery-image
+              />
+              <button
+                class="stadium-gallery__arrow stadium-gallery__arrow--previous"
+                type="button"
+                aria-label="Mostrar foto anterior"
+                data-stadium-previous
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+              <button
+                class="stadium-gallery__arrow stadium-gallery__arrow--next"
+                type="button"
+                aria-label="Mostrar foto siguiente"
+                data-stadium-next
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+              <figcaption class="stadium-gallery__caption" data-stadium-caption aria-live="polite">
+                Cancha principal del Estadio Justo José Lescano
+              </figcaption>
+            </figure>
+            <div class="stadium-gallery__selectors" aria-label="Seleccionar fotografía">
+              <button
+                class="stadium-gallery__selector"
+                type="button"
+                aria-label="Mostrar cancha con humo auriazul"
+                aria-pressed="false"
+                data-stadium-slide
+                data-image="../assets/estadio-portada.jpg"
+                data-alt="La cancha del Estadio Justo José Lescano durante un encuentro, con humo amarillo"
+                data-caption="La cancha auriazul en un día de partido"
+              >
+                <img src="../assets/estadio-portada.jpg" alt="" loading="lazy" />
+              </button>
+              <button
+                class="stadium-gallery__selector"
+                type="button"
+                aria-label="Mostrar vista de la cancha"
+                aria-pressed="true"
+                data-stadium-slide
+                data-image="../assets/estadio-cancha.jpg"
+                data-alt="Vista de la cancha principal y las tribunas del Club Recreativo San Jorge"
+                data-caption="Cancha principal del Estadio Justo José Lescano"
+              >
+                <img src="../assets/estadio-cancha.jpg" alt="" loading="lazy" />
+              </button>
+              <button
+                class="stadium-gallery__selector"
+                type="button"
+                aria-label="Mostrar vestuario auriazul"
+                aria-pressed="false"
+                data-stadium-slide
+                data-image="../assets/estadio-vestuario.jpg"
+                data-alt="Camisetas auriazules en el vestuario del Club Recreativo San Jorge"
+                data-caption="Los colores del club, presentes también en el vestuario"
+              >
+                <img src="../assets/estadio-vestuario.jpg" alt="" loading="lazy" />
+              </button>
+            </div>
+          </section>
+
+          <section class="stadium-details" id="ubicacion" aria-labelledby="stadium-details-title">
+            <div class="stadium-details__heading">
+              <p class="eyebrow eyebrow--blue">Vení a conocernos</p>
+              <h2 id="stadium-details-title">Encontranos en Villa Elisa</h2>
+            </div>
+            <div class="stadium-details__cards">
+              <article class="stadium-detail">
+                <span class="stadium-detail__label">Dirección</span>
+                <address class="stadium-page__address">
+                  Alejandro Irungaray 1512<br />
+                  Villa Elisa, Entre Ríos
+                </address>
+                <a
+                  class="stadium-page__map-link"
+                  href="https://www.google.com/maps/search/?api=1&amp;query=Alejandro+Irungaray+1512%2C+Villa+Elisa%2C+Entre+R%C3%ADos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Abrir ubicación en Google Maps
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </article>
+              <article class="stadium-detail stadium-detail--club">
+                <span class="stadium-detail__label">Nuestra institución</span>
+                <h3>Club Recreativo San Jorge</h3>
+                <p>El punto de encuentro de la comunidad auriazul.</p>
+                <a href="../index.html#inicio">Conocer el club</a>
+              </article>
+            </div>
+          </section>
         </div>
       </section>
     </main>

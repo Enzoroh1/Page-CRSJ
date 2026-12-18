@@ -435,9 +435,9 @@ img {
 .sponsors {
   padding-block: 76px 82px;
   background:
-    radial-gradient(ellipse at 2% 92%, rgba(255, 215, 83, 0.1), transparent 30%),
-    radial-gradient(ellipse at 100% 10%, rgba(255, 215, 83, 0.08), transparent 32%),
-    #f8f9fb;
+    radial-gradient(ellipse at 2% 92%, rgba(255, 215, 83, 0.14), transparent 30%),
+    radial-gradient(ellipse at 100% 10%, rgba(255, 215, 83, 0.12), transparent 32%),
+    linear-gradient(125deg, var(--blue), var(--blue-deep));
 }
 
 .sponsors__heading {
@@ -451,6 +451,7 @@ img {
 .sponsors__heading .eyebrow {
   margin-bottom: 11px;
   gap: 9px;
+  color: var(--yellow);
   font-size: 11px;
   letter-spacing: 0.12em;
 }
@@ -466,10 +467,28 @@ img {
 
 .sponsors__heading h2 {
   margin: 0;
-  color: var(--blue);
+  color: #fff;
   font-size: clamp(29px, 3.2vw, 36px);
   font-weight: 850;
   letter-spacing: -0.06em;
+}
+
+.sponsors__controls .sponsors__button {
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.sponsors__controls .sponsors__button:hover:not(:disabled) {
+  border-color: var(--yellow);
+  color: var(--blue-deep);
+  background: var(--yellow);
+}
+
+.sponsors .sponsors__button:disabled {
+  color: rgba(255, 255, 255, 0.48);
+  opacity: 1;
 }
 
 .sponsors__controls {
@@ -594,20 +613,20 @@ img {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #dce1e8;
+  background: rgba(255, 255, 255, 0.35);
   cursor: pointer;
   transition: width 180ms ease, border-radius 180ms ease, background 180ms ease, transform 180ms ease;
 }
 
 .sponsors__dot:hover {
-  background: #9daac0;
+  background: rgba(255, 255, 255, 0.72);
   transform: scale(1.18);
 }
 
 .sponsors__dot[aria-current="true"] {
   width: 10px;
   height: 10px;
-  background: var(--blue);
+  background: var(--yellow);
 }
 
 .sponsors__dot:focus-visible {
@@ -618,7 +637,17 @@ img {
   padding-block: 112px;
 }
 
+.intro {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(255, 210, 26, 0.17), transparent 36%),
+    linear-gradient(120deg, #fff8df, #fff 72%);
+}
+
 .intro__grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 80px;
@@ -674,7 +703,9 @@ img {
 
 .pillars {
   padding-top: 96px;
-  background: #f5f7fb;
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(255, 210, 26, 0.16), transparent 35%),
+    #edf2fb;
 }
 
 .section-heading {
@@ -886,7 +917,14 @@ img {
 }
 
 .news-section {
-  background: #fff;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(255, 210, 26, 0.12), transparent 35%),
+    linear-gradient(125deg, var(--blue), var(--blue-deep));
+}
+
+.news-section .eyebrow--blue {
+  color: var(--yellow);
 }
 
 .news-section__inner {
@@ -898,7 +936,7 @@ img {
 
 .news-section h2 {
   margin: 0;
-  color: var(--blue);
+  color: #fff;
   font-size: clamp(38px, 5vw, 58px);
   font-weight: 850;
   letter-spacing: -0.07em;
@@ -909,7 +947,10 @@ img {
   max-width: 400px;
   padding: 24px;
   border-left: 3px solid var(--yellow);
-  background: #f8f9fb;
+  border-radius: 0 12px 12px 0;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 16px 36px rgba(4, 17, 53, 0.2);
 }
 
 .news-section__message p {
@@ -919,11 +960,26 @@ img {
   line-height: 1.8;
 }
 
+.news-section .text-link {
+  color: var(--blue);
+}
+
+.membership {
+  background:
+    radial-gradient(ellipse at 0% 100%, rgba(255, 255, 255, 0.3), transparent 40%),
+    linear-gradient(115deg, #ffd21a, #ffe990);
+}
+
 .membership__inner {
   display: grid;
   grid-template-columns: 1fr 0.7fr;
   gap: 90px;
   align-items: center;
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px solid rgba(16, 47, 130, 0.08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 42px rgba(16, 47, 130, 0.12);
 }
 
 .membership__message {
@@ -1026,7 +1082,9 @@ img {
   min-height: clamp(320px, 31.7vw, 620px);
 }
 
-.football-hero--hockey {
+.football-hero--hockey,
+.football-hero--skating,
+.football-hero--swimming {
   min-height: clamp(340px, 42vw, 560px);
 }
 
@@ -1060,8 +1118,19 @@ img {
   object-position: center 64%;
 }
 
-.football-hero__image--hockey {
+.football-hero__image--hockey,
+.football-hero__image--skating,
+.football-hero__image--swimming {
   object-position: center 50%;
+}
+
+.football-hero__image--swimming {
+  object-position: center 20%;
+}
+
+.football-hero--swimming .football-hero__title,
+.football-hero--swimming .football-hero__tagline {
+  color: var(--yellow);
 }
 
 .football-hero__image--women {
@@ -1125,6 +1194,114 @@ img {
   flex: 1;
   padding-block: 32px 48px;
   background: #fff;
+}
+
+.sport-content {
+  flex: 1;
+  padding-block: 32px 48px;
+  background: #fff;
+}
+
+.sport-content > .container {
+  width: min(100%, 980px);
+}
+
+.sport-intro {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.sport-intro p {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.sport-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.swimming-content > .container {
+  width: min(100%, 980px);
+}
+
+.swimming-intro {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.swimming-intro p {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.swimming-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.swimming-activities {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.swimming-activity {
+  min-width: 0;
+  padding: 16px;
+  border-left: 4px solid var(--yellow);
+  border-radius: 8px;
+  color: #fff;
+  background: var(--blue-deep);
+  box-shadow: 0 8px 18px rgba(11, 27, 67, 0.12);
+}
+
+.swimming-activity h2 {
+  margin: 0 0 8px;
+  color: var(--yellow);
+  font-size: 15px;
+  font-weight: 850;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.swimming-activity p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.swimming-contact {
+  margin: 18px 0 0;
+  padding: 12px 15px;
+  border-left: 4px solid var(--yellow);
+  border-radius: 7px;
+  color: var(--ink);
+  background: #f1f3f5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.swimming-contact strong {
+  color: var(--blue);
+  text-transform: uppercase;
+}
+
+.swimming-contact a {
+  color: var(--blue);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.swimming-content .sport-details {
+  width: 100%;
+  margin-top: 18px;
 }
 
 .hockey-content > .container {
@@ -1195,19 +1372,21 @@ img {
   list-style: none;
 }
 
-.hockey-details {
+.sport-details {
   display: grid;
   gap: 9px;
+  width: min(100%, 760px);
+  margin: 28px auto 0;
 }
 
-.hockey-detail {
+.sport-detail {
   overflow: hidden;
   border: 1px solid #aeb8c9;
   border-radius: 7px;
   background: #f7f8fb;
 }
 
-.hockey-detail__summary {
+.sport-detail__summary {
   display: flex;
   min-height: 42px;
   align-items: center;
@@ -1223,16 +1402,16 @@ img {
   text-transform: uppercase;
 }
 
-.hockey-detail__summary::-webkit-details-marker {
+.sport-detail__summary::-webkit-details-marker {
   display: none;
 }
 
-.hockey-detail__summary:focus-visible {
+.sport-detail__summary:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: -3px;
 }
 
-.hockey-detail__icon {
+.sport-detail__icon {
   display: grid;
   width: 22px;
   height: 22px;
@@ -1246,22 +1425,22 @@ img {
   line-height: 1;
 }
 
-.hockey-detail__icon::before {
+.sport-detail__icon::before {
   content: "+";
 }
 
-.hockey-detail[open] .hockey-detail__icon::before {
+.sport-detail[open] .sport-detail__icon::before {
   content: "−";
 }
 
-.hockey-detail__content {
+.sport-detail__content {
   padding: 0 13px 12px;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.6;
 }
 
-.hockey-detail__content p {
+.sport-detail__content p {
   margin: 0;
 }
 
@@ -1868,31 +2047,301 @@ img {
   line-height: 1.8;
 }
 
-.stadium-page__image {
-  width: min(100%, 920px);
-  height: clamp(230px, 42vw, 430px);
-  margin: 30px 0 0;
-  overflow: hidden;
-  border: 1px solid rgba(16, 47, 130, 0.12);
-  border-radius: 16px;
-  background: #e8ebf1;
-  box-shadow: 0 16px 36px rgba(15, 37, 91, 0.12);
+.football-hero--stadium {
+  min-height: clamp(380px, 42vw, 580px);
+  align-items: flex-end;
 }
 
-.stadium-page__image img {
+.football-hero__video {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 50%;
+  object-position: center 56%;
 }
 
-.stadium-page__address {
-  margin: 0 0 18px;
+.football-hero--stadium .football-hero__content {
+  padding-block: 0 clamp(42px, 6vw, 76px);
+}
+
+.football-hero--stadium .football-hero__title {
+  max-width: 1100px;
+  font-size: clamp(42px, 7vw, 92px);
+}
+
+.stadium-content {
+  flex: 1;
+  padding-block: 40px 72px;
+  background: #fff;
+}
+
+.stadium-content > .container {
+  width: min(100%, 1060px);
+}
+
+.stadium-intro {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.stadium-intro .eyebrow {
+  margin: 0 0 10px;
+}
+
+.stadium-intro h2,
+.stadium-gallery__heading h2,
+.stadium-details__heading h2 {
+  margin: 0;
+  color: var(--blue);
+  font-size: clamp(28px, 4vw, 38px);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+
+.stadium-intro > p:not(.eyebrow) {
+  margin: 15px 0 0;
   color: var(--ink);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.stadium-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.stadium-feature {
+  display: flex;
+  min-width: 0;
+  min-height: 180px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px;
+  border-left: 4px solid var(--yellow);
+  border-radius: 8px;
+  color: #fff;
+  background: var(--blue-deep);
+  box-shadow: 0 10px 24px rgba(11, 27, 67, 0.13);
+}
+
+.stadium-feature__number {
+  color: var(--yellow);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.stadium-feature h3 {
+  margin: 12px 0 0;
+  color: #fff;
   font-size: 16px;
+  font-weight: 850;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.stadium-feature p {
+  margin: 8px 0 14px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.stadium-feature a,
+.stadium-detail > a:not(.stadium-page__map-link) {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding: 9px 13px;
+  border-radius: 3px;
+  color: var(--blue-deep);
+  background: var(--yellow);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.stadium-feature a:hover,
+.stadium-feature a:focus-visible,
+.stadium-detail > a:not(.stadium-page__map-link):hover,
+.stadium-detail > a:not(.stadium-page__map-link):focus-visible {
+  background: #ffe66d;
+  transform: translateY(-1px);
+}
+
+.stadium-gallery {
+  margin-top: 46px;
+}
+
+.stadium-gallery__heading,
+.stadium-details__heading {
+  margin-bottom: 18px;
+}
+
+.stadium-gallery__heading .eyebrow,
+.stadium-details__heading .eyebrow {
+  margin: 0 0 8px;
+}
+
+.stadium-gallery__figure {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2.15 / 1;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e8ebf1;
+  box-shadow: 0 14px 32px rgba(15, 37, 91, 0.15);
+}
+
+.stadium-gallery__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.stadium-gallery__figure::after {
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, rgba(5, 15, 44, 0.76));
+  content: "";
+  pointer-events: none;
+}
+
+.stadium-gallery__caption {
+  position: absolute;
+  z-index: 2;
+  right: 68px;
+  bottom: 20px;
+  left: 68px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.4;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.stadium-gallery__arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(9, 25, 62, 0.72);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.stadium-gallery__arrow:hover,
+.stadium-gallery__arrow:focus-visible {
+  color: var(--blue-deep);
+  background: var(--yellow);
+}
+
+.stadium-gallery__arrow svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.stadium-gallery__arrow--previous {
+  left: 16px;
+}
+
+.stadium-gallery__arrow--next {
+  right: 16px;
+}
+
+.stadium-gallery__selectors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.stadium-gallery__selector {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  background: #e8ebf1;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: border-color 160ms ease, opacity 160ms ease;
+}
+
+.stadium-gallery__selector[aria-pressed="true"],
+.stadium-gallery__selector:hover,
+.stadium-gallery__selector:focus-visible {
+  border-color: var(--yellow);
+  opacity: 1;
+}
+
+.stadium-gallery__selector img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.3 / 1;
+  object-fit: cover;
+}
+
+.stadium-details {
+  margin-top: 44px;
+}
+
+.stadium-details__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stadium-detail {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid rgba(16, 47, 130, 0.14);
+  border-radius: 9px;
+  background: #f5f7fb;
+}
+
+.stadium-detail__label {
+  display: block;
+  margin-bottom: 10px;
+  color: #8c7725;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.stadium-detail .stadium-page__address {
+  margin-bottom: 12px;
+  color: var(--ink);
+  font-size: 15px;
   font-style: normal;
-  font-weight: 650;
-  line-height: 1.7;
+  font-weight: 700;
+  line-height: 1.65;
 }
 
 .stadium-page__map-link {
@@ -1900,7 +2349,7 @@ img {
   align-items: center;
   gap: 8px;
   color: var(--blue);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 850;
   text-transform: uppercase;
 }
@@ -1910,6 +2359,20 @@ img {
   color: var(--blue-deep);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.stadium-detail--club h3 {
+  margin: 0;
+  color: var(--blue);
+  font-size: 20px;
+  font-weight: 850;
+}
+
+.stadium-detail--club p {
+  margin: 9px 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .club-page.history-page {
@@ -2962,7 +3425,21 @@ img {
     min-height: 330px;
   }
 
-  .football-hero--hockey {
+  .football-hero--stadium {
+    min-height: 380px;
+  }
+
+  .football-hero--stadium .football-hero__content {
+    padding-block: 0 30px;
+  }
+
+  .football-hero--stadium .football-hero__title {
+    font-size: clamp(38px, 10vw, 52px);
+  }
+
+  .football-hero--hockey,
+  .football-hero--skating,
+  .football-hero--swimming {
     min-height: 340px;
   }
 
@@ -2974,6 +3451,8 @@ img {
 
   .football-hero__image--professional,
   .football-hero__image--hockey,
+  .football-hero__image--skating,
+  .football-hero__image--swimming,
   .football-hero__image--women,
   .football-hero__image--youth,
   .football-hero__image--infantil {
@@ -3013,6 +3492,36 @@ img {
     padding-block: 28px 40px;
   }
 
+  .sport-content {
+    padding-block: 28px 40px;
+  }
+
+  .sport-intro p {
+    font-size: 13px;
+  }
+
+  .sport-details {
+    margin-top: 24px;
+  }
+
+  .swimming-intro p {
+    font-size: 13px;
+  }
+
+  .swimming-activities {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .swimming-activity {
+    padding: 14px;
+  }
+
+  .swimming-contact {
+    font-size: 12px;
+  }
+
   .hockey-intro p {
     font-size: 13px;
   }
@@ -3021,6 +3530,71 @@ img {
     grid-template-columns: 1fr;
     gap: 12px;
     margin-block: 22px 26px;
+  }
+
+  .stadium-content {
+    padding-block: 30px 48px;
+  }
+
+  .stadium-intro h2,
+  .stadium-gallery__heading h2,
+  .stadium-details__heading h2 {
+    font-size: 28px;
+  }
+
+  .stadium-intro > p:not(.eyebrow) {
+    font-size: 13px;
+  }
+
+  .stadium-feature-grid,
+  .stadium-details__cards {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .stadium-feature {
+    min-height: 0;
+  }
+
+  .stadium-gallery {
+    margin-top: 34px;
+  }
+
+  .stadium-gallery__figure {
+    aspect-ratio: 1.12 / 1;
+    border-radius: 9px;
+  }
+
+  .stadium-gallery__caption {
+    right: 52px;
+    bottom: 14px;
+    left: 52px;
+    font-size: 12px;
+  }
+
+  .stadium-gallery__arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .stadium-gallery__arrow--previous {
+    left: 10px;
+  }
+
+  .stadium-gallery__arrow--next {
+    right: 10px;
+  }
+
+  .stadium-gallery__selectors {
+    gap: 7px;
+  }
+
+  .stadium-gallery__selector img {
+    aspect-ratio: 1.35 / 1;
+  }
+
+  .stadium-details {
+    margin-top: 34px;
   }
 
   .women-football-content,
