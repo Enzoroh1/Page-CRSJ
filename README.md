@@ -13,18 +13,14 @@ No requiere instalar dependencias ni ejecutar un proceso de compilación.
 ## Estructura
 
 - `index.html`: página principal del club.
-- `comision-directiva.html`: autoridades y cargos de la Comisión Directiva.
-- `historia.html`: historia del Club Recreativo San Jorge.
-- `futbol-profesional.html`, `futbol-femenino.html`, `futbol-veteranos.html`, `futbol-juvenil.html`, `futbol-infantil.html` y `futbol-escuelita.html`: páginas independientes para cada categoría de fútbol.
-- `deportes.html`: apartados de Hockey, Natación y Patín Artístico.
-- `noticias.html`: sección de noticias del club.
-- `estadio.html`: información del Estadio Justo José Lescano.
-- `politicas.html`: políticas del sitio.
-- `styles.css`: estilos compartidos y secciones del sitio.
-- `inicio2.css`: estilos de la portada y navegación principal.
-- `script.js`: carrusel de colaboradores y año del footer.
-- `inicio2.js`: menú responsive y desplegables de navegación.
-- `assets/`: escudo, imagen principal y piezas de colaboradores.
+- `pages/`: páginas interiores del sitio.
+  - `pages/club/`: Comisión Directiva e Historia.
+  - `pages/deportes/`: Hockey, Patín Artístico y Natación.
+  - `pages/futbol/`: páginas independientes para Profesional, Femenino, Veteranos, Juvenil e Infantil.
+  - `pages/estadio.html`, `pages/noticias.html` y `pages/politicas.html`: otras secciones del sitio.
+- `css/`: hojas de estilo compartidas y de la portada.
+- `js/`: menú responsive, desplegables de navegación, carrusel de colaboradores y año del footer.
+- `assets/`: escudo, imágenes del club y piezas de colaboradores.
 
 ## Vista local
 
@@ -38,7 +34,7 @@ Luego abrir `http://localhost:8000` en el navegador. También se puede abrir `in
 
 ## Publicar con GitHub Pages
 
-1. Subir los archivos a la raíz del repositorio, conservando la carpeta `assets/`.
+1. Subir `index.html` y las carpetas `assets/`, `css/`, `js/` y `pages/` a la raíz del repositorio, conservando su estructura.
 2. En GitHub, abrir **Settings → Pages**.
 3. En **Build and deployment**, elegir **Deploy from a branch**.
 4. Seleccionar la rama principal y la carpeta `/(root)`, y guardar.
